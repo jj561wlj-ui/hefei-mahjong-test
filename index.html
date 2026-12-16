@@ -10,7 +10,25 @@ a{color:#432c14;text-decoration:none;display:block;background:linear-gradient(14
 a:last-child{color:#eefff4;background:linear-gradient(145deg,#15c785,#007765);border-color:#86ceb6;box-shadow:0 5px #063b40,0 14px 32px #03142180}
 a:active{transform:translateY(3px)}a b{float:right;font-weight:400}span{display:block;font-weight:400;font-size:clamp(12px,1.7vw,22px);margin-top:1.4vh}footer{position:absolute;bottom:5%;left:9%;font-size:12px;color:#ecfaff}
 @media(orientation:portrait){main{flex-direction:column;justify-content:center;gap:5vh}nav{width:78vw}a{padding:3vh 7vw}h1{font-size:17vw}}
-section{text-shadow:0 2px 4px #023652,0 0 12px #014265}h1{text-shadow:0 5px 0 #a14e1c,0 10px 20px #00487d}</style></head><body>
+section{text-shadow:0 2px 4px #023652,0 0 12px #014265}h1{text-shadow:0 5px 0 #a14e1c,0 10px 20px #00487d}/* 普通浏览器不能依赖安装后的方向设置。锁屏时与单机同向旋转。 */
+html,body{overflow:hidden;-webkit-text-size-adjust:100%}
+main{height:100vh;height:100dvh;min-height:0}
+@media (orientation:portrait) and (max-width:600px){
+  main{position:fixed;left:100vw;top:0;transform-origin:0 0;transform:rotate(90deg);
+    width:100vh;width:100dvh;height:100vw;min-height:0;flex-direction:row;
+    justify-content:space-between;gap:0;padding:5vw max(7dvh,env(safe-area-inset-bottom)) 5vw max(7dvh,env(safe-area-inset-top))}
+  section{padding-bottom:2vw}
+  h1{font-size:min(10dvh,21vw)}
+  small{font-size:clamp(12px,2.1dvh,26px)}
+  p{font-size:clamp(12px,1.9dvh,22px)}
+  nav{width:36vh;width:36dvh;gap:5vw}
+  a{padding:4vw 3dvh;font-size:clamp(20px,3.7dvh,45px)}
+  span{font-size:clamp(12px,1.7dvh,22px);margin-top:1.4vw;letter-spacing:0}
+}
+@media (orientation:landscape) and (max-height:350px){
+  h1{font-size:min(10vw,22vh)}a{padding-block:3vh}
+}
+</style></head><body>
 <main>
 <svg viewBox="0 0 900 400" preserveAspectRatio="none" aria-hidden="true">
 <defs><linearGradient id="lake" x2="0" y2="1"><stop stop-color="#27c7ce"/><stop offset="1" stop-color="#075490"/></linearGradient></defs>
