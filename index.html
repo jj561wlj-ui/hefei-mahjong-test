@@ -13,7 +13,7 @@ a:active{transform:translateY(3px)}a b{float:right;font-weight:400}span{display:
 section{text-shadow:0 2px 4px #023652,0 0 12px #014265}h1{text-shadow:0 5px 0 #a14e1c,0 10px 20px #00487d}/* 普通浏览器不能依赖安装后的方向设置。锁屏时与单机同向旋转。 */
 html,body{overflow:hidden;-webkit-text-size-adjust:100%}
 main{height:100vh;height:100dvh;min-height:0}
-@media (orientation:portrait) and (max-width:600px){
+@media (orientation:portrait) and (max-width:600px), (orientation:portrait) and (pointer:coarse){
   main{position:fixed;left:100vw;top:0;transform-origin:0 0;transform:rotate(90deg);
     width:100vh;width:100dvh;height:100vw;min-height:0;flex-direction:row;
     justify-content:space-between;gap:0;padding:5vw max(7dvh,env(safe-area-inset-bottom)) 5vw max(7dvh,env(safe-area-inset-top))}
